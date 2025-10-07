@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finger-Texture Animated Lines</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f3f3f3;
+    }
+
+    /* ===== Finger-Paint Texture in Saffron ===== */
+    .line-texture {
+      background: repeating-linear-gradient(
+        90deg,
+        #f4c430,
+        #f4c430 2px,
+        #e6b800 3px,
+        #f4c430 6px
+      );
+      -webkit-mask-image: repeating-linear-gradient(
+        0deg,
+        #000 0 4px,
+        transparent 4px 8px
+      );
+      mask-image: repeating-linear-gradient(
+        0deg,
+        #000 0 4px,
+        transparent 4px 8px
+      );
+      filter: blur(0.5px) contrast(1.2);
+      border-radius: 2px;
+      opacity: 0.95;
+    }
+
+    /* ===== Main line animations ===== */
+    @keyframes line-from-top {
+      0% { transform: translateY(-100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes line-from-bottom {
+      0% { transform: translateY(100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes line-from-left {
+      0% { transform: translateX(-100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes line-from-right {
+      0% { transform: translateX(100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ===== L-shaped joining lines ===== */
+    @keyframes line-top-extension {
+      0% { transform: translateX(100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes line-right-extension {
+      0% { transform: translateY(100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes line-bottom-extension {
+      0% { transform: translateX(-100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes line-left-extension {
+      0% { transform: translateY(-100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ===== Animation Assignments ===== */
+    .animate-line-from-top { animation: line-from-top 2.5s ease-in-out forwards; }
+    .animate-line-from-bottom { animation: line-from-bottom 2.5s ease-in-out forwards; animation-delay: 1s; }
+    .animate-line-from-left { animation: line-from-left 2.5s ease-in-out forwards; animation-delay: 1.5s; }
+    .animate-line-from-right { animation: line-from-right 2.5s ease-in-out forwards; animation-delay: 0.5s; }
+
+    .animate-line-top-extension { animation: line-top-extension 2.5s ease-in-out forwards; animation-delay: 2s; }
+    .animate-line-right-extension { animation: line-right-extension 2.5s ease-in-out forwards; animation-delay: 2.5s; }
+    .animate-line-bottom-extension { animation: line-bottom-extension 2.5s ease-in-out forwards; animation-delay: 3s; }
+    .animate-line-left-extension { animation: line-left-extension 2.5s ease-in-out forwards; animation-delay: 3.5s; }
+
+    /* Container styling */
+    .line-container {
+      position: relative;
+      width: 15rem;  /* 60px * 4 = 240px */
+      height: 15rem;
+      background-color: #f3f3f3;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="line-container">
+    <!-- Main Lines -->
+    <div class="absolute top-0 left-1/2 w-1 h-1/2 line-texture opacity-0 animate-line-from-top"></div>
+    <div class="absolute bottom-0 left-1/2 w-1 h-1/2 line-texture opacity-0 animate-line-from-bottom"></div>
+    <div class="absolute left-0 top-1/2 h-1 w-1/2 line-texture opacity-0 animate-line-from-left"></div>
+    <div class="absolute right-0 top-1/2 h-1 w-1/2 line-texture opacity-0 animate-line-from-right"></div>
+
+    <!-- L-extensions -->
+    <div class="absolute top-0 right-0 h-1 w-1/2 line-texture opacity-0 animate-line-top-extension"></div>
+    <div class="absolute bottom-0 right-0 w-1 h-1/2 line-texture opacity-0 animate-line-right-extension"></div>
+    <div class="absolute bottom-0 left-0 h-1 w-1/2 line-texture opacity-0 animate-line-bottom-extension"></div>
+    <div class="absolute top-0 left-0 w-1 h-1/2 line-texture opacity-0 animate-line-left-extension"></div>
+  </div>
+</body>
+</html>
